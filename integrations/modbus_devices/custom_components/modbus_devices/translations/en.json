@@ -1,0 +1,74 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a Modbus device",
+        "description": "Choose the device to add.",
+        "menu_options": {
+          "waveshare_relay": "Waveshare 8-channel relay (network)",
+          "ds18b20": "DS18B20 temperature probes (USB)"
+        }
+      },
+      "waveshare_relay": {
+        "title": "Waveshare relay",
+        "description": "Setup only reads from the board. It does not switch any relay.",
+        "data": {
+          "host": "IP address",
+          "port": "Port",
+          "unit_id": "Modbus address"
+        },
+        "data_description": {
+          "host": "Give the board a fixed IP address on your router, so that it does not change.",
+          "port": "502, unless you changed it on the board. The board must be in Modbus TCP mode.",
+          "unit_id": "1, unless you changed it on the board."
+        }
+      },
+      "ds18b20": {
+        "title": "Temperature probes",
+        "description": "Connect every probe first. Each probe that answers gets its own sensor.",
+        "data": {
+          "device": "USB port",
+          "unit_id": "Modbus address"
+        },
+        "data_description": {
+          "device": "The port usually appears as \"USB Serial\" (CH340). Nothing else can use it at the same time, including a modbus: block in configuration.yaml.",
+          "unit_id": "1, unless you changed it on the board."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The device did not answer. Check the address or port, and that nothing else is using the device.",
+      "device_in_use": "Another integration is using this device with different settings.",
+      "no_probes": "The board answered, but no probe is connected to it."
+    },
+    "abort": {
+      "already_configured": "This device is already set up.",
+      "reconfigure_successful": "The device was updated."
+    }
+  },
+  "entity": {
+    "switch": {
+      "relays": {
+        "name": "Relay {number}"
+      }
+    },
+    "binary_sensor": {
+      "inputs": {
+        "name": "Input {number}"
+      }
+    },
+    "sensor": {
+      "temps": {
+        "name": "Probe {number}"
+      }
+    }
+  },
+  "exceptions": {
+    "no_answer": {
+      "message": "The device did not answer: {error}"
+    },
+    "not_switched": {
+      "message": "Relay {relay} did not switch: {error}"
+    }
+  }
+}

@@ -15,6 +15,7 @@ These add-ons are intended for users who want to install third-party Home Assist
 Not add-ons: the add-on store skips these folders. Each has its own install steps.
 
 - [iFit Bike](integrations/ifit_bike/README.md) - ProForm/iFit exercise bike over Bluetooth: live sensors, resistance control, rides saved as TCX and uploaded to Strava
+- [Modbus Devices](integrations/modbus_devices/README.md) - Waveshare 8-channel network relay and DS18B20 USB temperature probes, set up in the UI instead of YAML
 
 ## Installing This Repository in Home Assistant
 

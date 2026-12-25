@@ -1,0 +1,20 @@
+{
+  "entity": {
+    "switch": {
+      "relays": {
+        "default": "mdi:electric-switch",
+        "state": {
+          "on": "mdi:electric-switch-closed"
+        }
+      }
+    },
+    "binary_sensor": {
+      "inputs": {
+        "default": "mdi:circle-outline",
+        "state": {
+          "on": "mdi:circle-slice-8"
+        }
+      }
+    }
+  }
+}
